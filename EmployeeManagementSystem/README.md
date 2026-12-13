@@ -223,40 +223,4 @@ Employee-not-found errors are handled by `EmployeeRestControllerAdvice`.
 
 The current implementation sends HTTP `400 Bad Request` for both employee-not-found and general exceptions, while the JSON body contains `statusCode: 404` for a not-found error.
 
-## Build and Test
 
-Build the application:
-
-```powershell
-.\mvnw.cmd clean package
-```
-
-Run tests:
-
-```powershell
-.\mvnw.cmd test
-```
-
-The generated JAR is placed in the `target` directory.
-
-## Push to GitHub
-
-Initialize Git if the project is not already a repository:
-
-```powershell
-git init
-git add .
-git commit -m "Add Employee Management System backend API"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
-
-Before committing, confirm that `src/main/resources/application.properties` does not contain a real database password. If it already contains credentials, replace them with environment-variable placeholders and remove them from Git history before publishing.
-
-## Notes
-
-- The API currently has no authentication or authorization.
-- The API currently has no request validation annotations.
-- The endpoint spelling `delete-emplyee` is retained to preserve the existing API contract.
-- The API uses a MySQL database named `Employee`.
